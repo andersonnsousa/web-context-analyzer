@@ -1,0 +1,4 @@
+selenium
+webdriver-manager
+opencv-python
+python-dotenv

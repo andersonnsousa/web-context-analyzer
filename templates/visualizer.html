@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visualizador de Análise</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .element { border: 1px solid #ddd; padding: 10px; margin: 10px 0; background: #f9f9f9; }
+        .tag { font-weight: bold; color: #1a73e8; }
+        .pos { color: #666; }
+        .xpath { font-family: monospace; background: #eee; padding: 2px 4px; }
+    </style>
+</head>
+<body>
+    <h1>Elementos da Página</h1>
+    <div id="elements"></div>
+    <script>
+        const context = {{context}};
+        const container = document.getElementById('elements');
+        context.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'element';
+            div.innerHTML = `
+                <div class="tag"><${item.tag}></div>
+                <div class="text">"${item.text || item.value}"</div>
+                <div class="pos">(${item.x}, ${item.y})</div>
+                <div class="xpath">${item.xpath}</div>
+            `;
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>
